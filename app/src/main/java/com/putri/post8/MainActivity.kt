@@ -42,7 +42,6 @@ class MainActivity : AppCompatActivity(), TaskAdapter.Listener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 tasks.clear()
 
-                // Ambil semua tugas
                 for (child in snapshot.children) {
                     val task = child.getValue(Task::class.java)
                     val fixed = task?.copy(id = child.key) // pastikan ID ikut
@@ -53,7 +52,6 @@ class MainActivity : AppCompatActivity(), TaskAdapter.Listener {
 
                 adapter.notifyDataSetChanged()
 
-                // Atur empty state
                 if (tasks.isEmpty()) {
                     binding.emptyState.visibility = View.VISIBLE
                     binding.rvTasks.visibility = View.GONE
@@ -73,7 +71,6 @@ class MainActivity : AppCompatActivity(), TaskAdapter.Listener {
         Snackbar.make(binding.root, msg, Snackbar.LENGTH_SHORT).show()
     }
 
-    // Listener dari adapter
     override fun onEdit(task: Task) {
         AddTaskDialog(this, tasksRef).show(task) {
             snackbar("Tugas berhasil diperbarui")

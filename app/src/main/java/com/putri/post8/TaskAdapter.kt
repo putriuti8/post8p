@@ -26,7 +26,6 @@ class TaskAdapter(
             binding.tvTaskDeadline.text = task.deadline
             binding.cbTaskComplete.isChecked = task.completed
 
-            // Styling selesai
             if (task.completed) {
                 binding.tvTaskTitle.paintFlags = Paint.STRIKE_THRU_TEXT_FLAG
                 binding.tvTaskTitle.alpha = 0.5f

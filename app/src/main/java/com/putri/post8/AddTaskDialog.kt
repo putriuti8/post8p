@@ -20,14 +20,12 @@ class AddTaskDialog(
 
         val binding = UploadDialogBinding.inflate(LayoutInflater.from(context))
 
-        // Jika Edit task
         if (taskToEdit != null) {
             binding.editTextTaskTitle.setText(taskToEdit.title)
             binding.editTextTaskDescription.setText(taskToEdit.description)
             binding.editTextTaskDeadline.setText(taskToEdit.deadline)
         }
 
-        // === FIX: Buat date picker bisa muncul dari 2 tempat ===
         binding.editTextTaskDeadline.setOnClickListener {
             openDatePicker(binding)
         }
@@ -51,13 +49,11 @@ class AddTaskDialog(
                 }
 
                 if (taskToEdit == null) {
-                    // Menambahkan task
                     val id = tasksRef.push().key
                     val newTask = Task(id, title, desc, ddl, false)
                     tasksRef.child(id!!).setValue(newTask)
                         .addOnSuccessListener { onSaved?.invoke() }
                 } else {
-                    // Mengedit task
                     val updated = taskToEdit.copy(
                         title = title,
                         description = desc,
@@ -71,7 +67,6 @@ class AddTaskDialog(
             .show()
     }
 
-    // === FIX: Fungsi DatePicker terpisah ===
     private fun openDatePicker(binding: UploadDialogBinding) {
         val calendar = Calendar.getInstance()
 
